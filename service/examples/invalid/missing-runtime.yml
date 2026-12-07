@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: spec.runtime is required.
+apiVersion: aethorframework.org/v1
+kind: Service
+metadata:
+  name: orders
+spec:
+  http:
+    port: 3000

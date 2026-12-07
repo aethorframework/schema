@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: metadata.name allows only lowercase letters and digits.
+apiVersion: aethorframework.org/v1
+kind: Service
+metadata:
+  name: my_app
+spec:
+  runtime: rails

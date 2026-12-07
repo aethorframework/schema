@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: spec has no ports key (the port is spec.http.port).
+apiVersion: aethorframework.org/v1
+kind: Service
+metadata:
+  name: orders
+spec:
+  runtime: rails
+  ports:
+    - 3000

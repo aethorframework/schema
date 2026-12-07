@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+apiVersion: aethorframework.org/v1
+kind: Service
+
+metadata:
+  name: orders
+  description: Orders and their line items.
+
+spec:
+  runtime: rails
+  build:
+    dockerfile: Dockerfile.dev
+    workdir: /rails
+  http:
+    port: 3000
+    health: /up
+  api:
+    openapi: /api-docs/v1/swagger.yaml
+  database:
+    engine: postgresql
+  requires:
+    - rabbitmq

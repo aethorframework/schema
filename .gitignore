@@ -1,0 +1,25 @@
+# Internal working material: kept locally, never published
+/plans/
+/graphify-out/
+/archify-out/
+/.agents/
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Ruby
+/.bundle/
+/vendor/
+
+# Editors and OS
+.idea/
+.vscode/
+**/.DS_Store
+
+# Build output and tooling
+/dist/
+/.wrangler/
+/node_modules/

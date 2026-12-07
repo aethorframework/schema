@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: only the major version of the current API is accepted, not a pre-release one.
+apiVersion: aethorframework.org/v1alpha1
+kind: Service
+metadata:
+  name: orders
+spec:
+  runtime: rails

@@ -1,0 +1,44 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Validates every schema against the JSON Schema 2020-12 meta-schema, checks that each example
+# in <schema>/examples/ is valid and that each one in <schema>/examples/invalid/ is rejected.
+# Exits 1 on the first kind of mismatch, listing every problem found.
+
+require "json"
+require "yaml"
+require "json_schemer"
+
+root = File.expand_path("..", __dir__)
+problems = []
+checked = 0
+
+Dir[File.join(root, "*/v*.json")].sort.each do |schema_path|
+  name = schema_path.delete_prefix("#{root}/")
+  schema = JSON.parse(File.read(schema_path))
+  unless JSONSchemer.valid_schema?(schema)
+    problems << "#{name}: not a valid JSON Schema 2020-12 document"
+    next
+  end
+
+  schemer = JSONSchemer.schema(schema)
+  examples = File.join(File.dirname(schema_path), "examples")
+
+  Dir[File.join(examples, "*.yml")].sort.each do |path|
+    checked += 1
+    errors = schemer.validate(YAML.safe_load_file(path)).map { |error| error["error"] }
+    problems << "#{path.delete_prefix("#{root}/")}: expected valid, got #{errors.join("; ")}" if errors.any?
+  end
+
+  Dir[File.join(examples, "invalid", "*.yml")].sort.each do |path|
+    checked += 1
+    problems << "#{path.delete_prefix("#{root}/")}: expected invalid, but it validates" if schemer.valid?(YAML.safe_load_file(path))
+  end
+end
+
+if problems.empty?
+  puts "ok     #{checked} examples checked"
+else
+  problems.each { |problem| warn "error  #{problem}" }
+  exit 1
+end

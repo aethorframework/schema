@@ -1,0 +1,14 @@
+#!/bin/sh
+# Assemble dist/ for Cloudflare: only the published schemas, never the examples.
+set -eu
+cd "$(dirname "$0")/.."
+
+rm -rf dist
+for file in */v*.json; do
+  mkdir -p "dist/$(dirname "$file")"
+  cp "$file" "dist/$file"
+done
+cp _headers dist/_headers
+
+echo "built dist/:"
+find dist -type f | sort
