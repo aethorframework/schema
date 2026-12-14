@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: a version has no OpenAPI document.
+apiVersion: aethorframework.org/v1
+kind: Service
+metadata:
+  name: orders
+spec:
+  runtime: rails
+  api:
+    versions:
+      - name: v1

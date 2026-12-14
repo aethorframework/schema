@@ -15,7 +15,12 @@ spec:
     port: 3000
     health: /up
   api:
-    openapi: /api-docs/v1/swagger.yaml
+    openapi: /api-docs/v2/swagger.yaml
+    versions:
+      - name: v1
+        openapi: /api-docs/v1/swagger.yaml
+      - name: v2
+        openapi: /api-docs/v2/swagger.yaml
   database:
     engine: postgresql
   requires:

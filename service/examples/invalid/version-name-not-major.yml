@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: a version name is not a major version (v1, v2...).
+apiVersion: aethorframework.org/v1
+kind: Service
+metadata:
+  name: orders
+spec:
+  runtime: rails
+  api:
+    versions:
+      - name: "1.0"
+        openapi: /api-docs/v1/swagger.yaml

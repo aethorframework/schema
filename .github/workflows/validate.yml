@@ -27,3 +27,6 @@ jobs:
 
       - name: Validate schemas and examples
         run: bundle exec bin/validate
+
+      - name: Check the changelog
+        run: bin/changelog check

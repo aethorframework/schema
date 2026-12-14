@@ -1,0 +1,61 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Reads the released sections of CHANGELOG.md, headed `## <schema> vX.Y.Z` (`## service v1.1.0`), for the
+# Release workflow. A section is a version of a schema, and its tag is `<schema>-vX.Y.Z`.
+#
+#   bin/changelog tags        the tag of the newest section of each schema, one per line
+#   bin/changelog notes TAG   the body of the section of that tag, for the GitHub Release
+#   bin/changelog check       fails unless the changelog parses and each schema lists its versions newest first
+#
+# Plain Ruby, no gems: it also runs where `bundle install` has not.
+
+CHANGELOG = File.expand_path("../CHANGELOG.md", __dir__)
+HEADING = /^## (?<schema>[a-z][a-z0-9]*) v(?<version>\d+\.\d+\.\d+)[ \t]*$/
+
+Section = Data.define(:schema, :version, :body) do
+  def tag = "#{schema}-v#{version}"
+
+  def number = version.split(".").map(&:to_i)
+end
+
+# @return [Array<Section>] every released section, in the order of the file
+def sections
+  parts = File.read(CHANGELOG).split(/^(?=## )/)
+  parts.filter_map do |part|
+    heading = part.lines.first.to_s.match(HEADING)
+    Section.new(heading[:schema], heading[:version], part.lines.drop(1).join.strip) if heading
+  end
+end
+
+def fail_with(message)
+  warn("bin/changelog: #{message}")
+  exit(1)
+end
+
+def newest_of_each(all)
+  all.group_by(&:schema).values.map { |versions| versions.max_by(&:number) }
+end
+
+def check(all)
+  fail_with("no `## <schema> vX.Y.Z` section in CHANGELOG.md") if all.empty?
+  all.group_by(&:schema).each do |schema, versions|
+    numbers = versions.map(&:number)
+    fail_with("#{schema}: versions must be listed newest first") unless numbers == numbers.sort.reverse
+    fail_with("#{schema}: a version is listed twice") unless numbers.uniq == numbers
+    versions.select { |section| section.body.empty? }.each { |section| fail_with("#{section.tag} has no notes") }
+  end
+end
+
+case ARGV.first
+when "tags" then newest_of_each(sections).each { |section| puts(section.tag) }
+when "notes"
+  section = sections.find { |candidate| candidate.tag == ARGV[1] }
+  fail_with("no section for #{ARGV[1].inspect} in CHANGELOG.md") unless section
+  puts(section.body)
+when "check"
+  check(sections)
+  puts("ok     #{sections.size} released sections")
+else
+  fail_with("usage: bin/changelog tags | notes TAG | check")
+end
