@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: spec.api.versions is empty; leave it out for a service with one document.
+apiVersion: aethorframework.org/v1
+kind: Service
+metadata:
+  name: orders
+spec:
+  runtime: rails
+  api:
+    versions: []

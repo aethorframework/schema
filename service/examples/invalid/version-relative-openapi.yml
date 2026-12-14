@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: the OpenAPI path of a version is not absolute.
+apiVersion: aethorframework.org/v1
+kind: Service
+metadata:
+  name: orders
+spec:
+  runtime: rails
+  api:
+    versions:
+      - name: v1
+        openapi: api-docs/v1/swagger.yaml

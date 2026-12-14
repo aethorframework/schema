@@ -1,5 +1,20 @@
 ## [Unreleased]
 
+## service v1.1.0
+
+### Added
+
+- `service/v1.json`: `spec.api.versions`, the API versions a service serves. Each entry has a `name` (a major version: `v1`, `v2`...) and the `openapi` path of the document of that version. The list needs at least one entry, and the schema rejects a name that is not a major version, a missing or relative `openapi`, and unknown keys.
+- Valid and invalid examples for it (`service/examples/full.yml`, and four in `service/examples/invalid/`).
+
+### Changed
+
+- `spec.api.openapi` keeps its meaning and, with several versions, names the document of the current one, the newest. A reader of v1.0 ignores `versions` and still finds a document there.
+
+### Compatibility
+
+Every manifest that is valid under v1.0 is valid under v1.1: the only addition is an optional field. A manifest that uses `spec.api.versions` is rejected by the v1.0 schema, which does not know the key; tools that read it warn on unknown keys instead of failing, as `README.md` asks.
+
 ## service v1.0.0
 
 ### Added

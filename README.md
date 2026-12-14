@@ -29,7 +29,8 @@ spec:
 | `spec.build.workdir` | no | `/rails` | Where the checkout is mounted in the container |
 | `spec.http.port` | no | `3000` | Port the service listens on |
 | `spec.http.health` | no | `/up` | Path that answers 200 when the service is up |
-| `spec.api.openapi` | no | | Path of the service's OpenAPI document |
+| `spec.api.openapi` | no | | Path of the service's OpenAPI document; with several API versions, the current (newest) one |
+| `spec.api.versions` | no | | The API versions the service serves, a list of `name` (`v1`, `v2`...) and `openapi` (the path of that version's document) |
 | `spec.database.engine` | no | `postgresql` | The database the service owns: `postgresql` or `none` |
 | `spec.requires` | no | `[]` | Ecosystem capabilities the service needs, such as `redis` or `rabbitmq` |
 

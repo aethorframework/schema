@@ -1,0 +1,76 @@
+name: Release
+
+# Publishes each schema version that reaches main without its tag. A version is a section of
+# CHANGELOG.md headed `## <schema> vX.Y.Z` (`## service v1.1.0`): merging the pull request that adds
+# one releases it. For every schema, the newest section whose tag `<schema>-vX.Y.Z` is missing gets that
+# tag, on the merge commit, and a GitHub Release whose notes are the section. A push to main that adds
+# no section does nothing. The schema itself reaches schema.aethorframework.org when it merges
+# (Cloudflare builds main), not here.
+on:
+  push:
+    branches:
+      - main
+  # To retry a release that failed after the merge (the tag is still missing).
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.repository == 'aethorframework/schema'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # creates the tags and the GitHub Releases
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Validate schemas and examples
+        run: bundle exec bin/validate
+
+      - name: Check the changelog
+        run: bin/changelog check
+
+      - name: Release the versions that have no tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          released=0
+          for tag in $(bin/changelog tags); do
+            # ls-remote exits 0 when the tag exists and 2 when it does not; anything else is an error.
+            status=0
+            git ls-remote --exit-code --tags origin "refs/tags/${tag}" > /dev/null || status=$?
+            case "${status}" in
+              0)
+                echo "${tag} already exists: nothing to release."
+                continue
+                ;;
+              2) ;;
+              *)
+                echo "could not read the tags of origin (git exited ${status})."
+                exit "${status}"
+                ;;
+            esac
+            echo "${tag} is not tagged yet: releasing."
+            bin/changelog notes "${tag}" > "${RUNNER_TEMP}/notes.md"
+            gh release create "${tag}" \
+              --target "${GITHUB_SHA}" \
+              --title "${tag/-v/ v}" \
+              --notes-file "${RUNNER_TEMP}/notes.md"
+            released=$((released + 1))
+          done
+          echo "released ${released} version(s)"
