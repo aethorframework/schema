@@ -1,5 +1,16 @@
 ## [Unreleased]
 
+## service v1.2.0
+
+### Added
+
+- `service/v1.json`: `metadata.displayName`, how people name the service (1 to 80 characters), for portals and the API reference page. An orchestrator may let the workspace override it.
+- A valid example that uses it (`service/examples/full.yml`) and two invalid ones (`service/examples/invalid/display-name-too-long.yml`, `display-name-empty.yml`).
+
+### Compatibility
+
+Every manifest that is valid under v1.1 is valid under v1.2: the only addition is an optional field. A manifest that uses `metadata.displayName` is rejected by the v1.1 schema, which does not know the key; tools that read it warn on unknown keys instead of failing, as `README.md` asks.
+
 ## service v1.1.0
 
 ### Added

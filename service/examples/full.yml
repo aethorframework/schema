@@ -4,6 +4,7 @@ kind: Service
 
 metadata:
   name: orders
+  displayName: Orders
   description: Orders and their line items.
 
 spec:

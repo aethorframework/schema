@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://schema.aethorframework.org/service/v1.json
+# Invalid: metadata.displayName allows up to 80 characters.
+apiVersion: aethorframework.org/v1
+kind: Service
+metadata:
+  name: orders
+  displayName: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+spec:
+  runtime: rails
