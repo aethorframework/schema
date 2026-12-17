@@ -23,6 +23,7 @@ spec:
 | Field | Required | Default | Meaning |
 |---|---|---|---|
 | `metadata.name` | yes | | Service name: lowercase letters and digits, 2 to 32 characters, starting with a letter |
+| `metadata.displayName` | no | | How people name the service, up to 80 characters. The workspace may override it |
 | `metadata.description` | no | | Up to 280 characters |
 | `spec.runtime` | yes | | What the service is built with: `rails` |
 | `spec.build.dockerfile` | no | `Dockerfile.dev` | Development image, relative to the repository root |
