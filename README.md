@@ -26,7 +26,9 @@ spec:
 | `metadata.displayName` | no | | How people name the service, up to 80 characters. The workspace may override it |
 | `metadata.description` | no | | Up to 280 characters |
 | `spec.runtime` | yes | | What the service is built with: `rails` |
-| `spec.build.dockerfile` | no | `Dockerfile.dev` | Development image, relative to the repository root |
+| `spec.build.file` | no | `Dockerfile.dev` | Development image, relative to the repository root. When omitted, an orchestrator may take the first of `Dockerfile.dev`, `Containerfile.dev`, `dev.dockerfile` and `dev.containerfile` the repository has |
+| `spec.build.target` | no | | The stage of a multi-stage image to build; the last one when omitted |
+| `spec.build.dockerfile` | no | | Deprecated: the name of `spec.build.file` before v1.3 |
 | `spec.build.workdir` | no | `/rails` | Where the checkout is mounted in the container |
 | `spec.http.port` | no | `3000` | Port the service listens on |
 | `spec.http.health` | no | `/up` | Path that answers 200 when the service is up |

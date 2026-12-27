@@ -1,5 +1,20 @@
 ## [Unreleased]
 
+## service v1.3.0
+
+### Added
+
+- `service/v1.json`: `spec.build.file`, the development image (default `Dockerfile.dev`), in place of `spec.build.dockerfile`.
+- `service/v1.json`: `spec.build.target`, the stage of a multi-stage image to build, so one `Dockerfile` can serve development and production.
+
+### Deprecated
+
+- `spec.build.dockerfile`, whose key named a container tool. It is still valid, so that a manifest of v1.2 stays valid; an orchestrator reads it for one more minor release of its own and `aethor migrate` renames it.
+
+### Compatibility
+
+Every manifest that is valid under v1.2 is valid under v1.3. A manifest that uses `spec.build.file` is rejected by the v1.2 schema, which does not know the key; tools that read it warn on unknown keys instead of failing, as `README.md` asks.
+
 ## service v1.2.0
 
 ### Added
