@@ -10,7 +10,8 @@ metadata:
 spec:
   runtime: rails
   build:
-    dockerfile: Dockerfile.dev
+    file: Dockerfile.dev
+    target: development
     workdir: /rails
   http:
     port: 3000
